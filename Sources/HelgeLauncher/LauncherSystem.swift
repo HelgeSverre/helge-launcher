@@ -13,7 +13,8 @@ enum SystemRow {
     /// The main search's answer to "5173": what listens there, or nothing.
     case portAnswer(port: Int, facts: String?, folder: String?)
     /// A folder in Storage.
-    case storage(path: String, bytes: Int64?, share: Double, tag: String)
+    /// `state` replaces the size while measuring ("…") or when it can't be measured.
+    case storage(path: String, bytes: Int64?, state: String?, share: Double, tag: String)
 }
 
 /// Processes macOS can't run without.
@@ -618,12 +619,24 @@ extension Launcher {
         let q = query.trimmingCharacters(in: .whitespaces)
         return spots.compactMap { spot in
             let bytes = scanner.sizes[spot.id]?.bytes
-            var actions = [
-                Action(title: "Show in Finder") {
-                    Effects.reveal(spot.url)
-                    return .close
-                }
-            ]
+            var actions: [Action]
+            if spot.docker {
+                let app = StorageSpot.dockerApps.first { FileManager.default.fileExists(atPath: $0) } ?? ""
+                let name = ((app as NSString).lastPathComponent as NSString).deletingPathExtension
+                actions = [
+                    Action(title: "Open \(name)") {
+                        Effects.openApplication(URL(fileURLWithPath: app))
+                        return .close
+                    }
+                ]
+            } else {
+                actions = [
+                    Action(title: "Show in Finder") {
+                        Effects.reveal(spot.url)
+                        return .close
+                    }
+                ]
+            }
             if spot.clear != nil {
                 actions.append(
                     Action(title: "Clear…") { [weak self] in
@@ -648,7 +661,9 @@ extension Launcher {
             )
             it.system = .storage(
                 path: spot.path,
-                bytes: scanner.measuring.contains(spot.id) && bytes == nil ? nil : bytes,
+                bytes: bytes,
+                state: scanner.measuring.contains(spot.id)
+                    ? "…" : (scanner.failed.contains(spot.id) ? (spot.docker ? "not running" : "—") : nil),
                 share: bytes.map { Double($0) / max(top, 1) } ?? 0,
                 tag: spot.tag
             )

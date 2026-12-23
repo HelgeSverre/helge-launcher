@@ -161,6 +161,17 @@ import Testing
         #expect(Fmt.home(home + "/code/x") == "~/code/x")
     }
 
+    @Test @MainActor func storageSpotsCountNestedFoldersOnce() {
+        let all = StorageSpot.all
+        let homebrew = all.first { $0.id == "homebrew" }!
+        #expect(homebrew.isInside(all))
+        #expect(!all.first { $0.id == "caches" }!.isInside(all))
+        #expect(!all.first { $0.id == "docker" }!.isInside(all))
+        #expect(StorageScanner.dockerBytes("12.3GB") == 12_300_000_000)
+        #expect(StorageScanner.dockerBytes("1.2kB") == 1_200 && StorageScanner.dockerBytes("0B") == 0)
+        #expect(StorageScanner.dockerBytes("n/a") == nil)
+    }
+
     @Test func samplerReadsThisProcess() async {
         let s = await SystemSampler.shared.sample()
         let me = s.proc(getpid())

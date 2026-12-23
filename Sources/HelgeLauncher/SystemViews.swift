@@ -85,7 +85,7 @@ struct SystemRowView: View {
             Spacer(minLength: 8)
             PortChips(ports: ports, accent: selected)
             Text(age).font(Theme.mono(11)).foregroundStyle(Theme.muted).frame(width: 58, alignment: .trailing)
-        case .storage(let path, let bytes, let share, let tag):
+        case .storage(let path, let bytes, let state, let share, let tag):
             Text(path).font(Theme.mono(11.5)).foregroundStyle(Theme.muted).lineLimit(1).truncationMode(.head)
             Spacer(minLength: 8)
             Text(tag)
@@ -96,7 +96,7 @@ struct SystemRowView: View {
                     RoundedRectangle(cornerRadius: Theme.radiusSmall).strokeBorder(Theme.borderStrong, lineWidth: 1)
                 )
             Bar(share: share, color: Theme.synNumber).frame(width: 110)
-            Text(bytes.map(Fmt.bytes) ?? "…")
+            Text(bytes == nil || state == "not running" ? (state ?? "…") : Fmt.bytes(bytes!))
                 .font(Theme.sans(13, .medium).monospacedDigit())
                 .foregroundStyle(Theme.text)
                 .frame(width: 66, alignment: .trailing)

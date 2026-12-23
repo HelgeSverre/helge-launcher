@@ -36,9 +36,21 @@ Everything a leftover started counts with it. Leftovers that still listen on a p
 
 ## Storage
 
-Free space on the startup disk (as Finder counts it) and the size of folders that tend to grow: Android SDK, Downloads, `~/.cache`, `~/Library/Caches`, Xcode DerivedData, iOS Simulators, OrbStack, and the npm, Bun, pnpm, Gradle and Cargo caches. Sizes come from `du`, run in the background and remembered between launches; ⌘K → Measure Again refreshes one.
+Free space on the startup disk (as Finder counts it) and the size of folders that tend to grow: Android SDK, Downloads, `~/.cache`, `~/Library/Caches`, Xcode DerivedData, iOS Simulators, Docker, Homebrew downloads, Go modules and build cache, and the npm, Yarn, Bun, pnpm, Gradle and Cargo caches. Only folders that exist are listed. Sizes come from `du`, run in the background and remembered between launches; ⌘K → Measure Again refreshes one. Folders inside another listed one (Homebrew, Yarn and Go's build cache live in `~/Library/Caches`) are counted once in the total.
 
-⌘↵ clears a folder that is safe to clear: press it twice within 4 seconds. Caches are emptied; Simulators, OrbStack, npm, Bun and pnpm use their own cleanup command (`xcrun simctl delete unavailable`, `docker system prune -f`, `npm cache clean --force`, `bun pm cache rm`, `pnpm store prune`). Downloads, the Android SDK and Ollama models are only shown, for you to review in Finder.
+Docker (OrbStack or Docker Desktop) keeps its data in the app's own container, which macOS guards with an "access data from other apps" prompt, so its size comes from `docker system df` instead; it reads "not running" when Docker is stopped.
+
+⌘↵ clears a folder that is safe to clear: press it twice within 4 seconds. Caches are emptied; the rest use their own cleanup command:
+
+| Row | Command |
+|---|---|
+| iOS Simulators | `xcrun simctl delete unavailable` |
+| Docker | `docker system prune -f` |
+| Homebrew | `brew cleanup --prune=all` |
+| npm / Yarn / Bun / pnpm | `npm cache clean --force`, `yarn cache clean`, `bun pm cache rm`, `pnpm store prune` |
+| Go | `go clean -modcache`, `go clean -cache` |
+
+Commands run with `zsh -l`, so they find tools on your login shell's PATH. Downloads, the Android SDK and Ollama models are only shown, for you to review in Finder.
 
 ## Running apps in the main search
 

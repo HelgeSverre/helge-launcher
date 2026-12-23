@@ -231,10 +231,7 @@ struct LauncherView: View {
                 StorageHeader(
                     free: disk.free,
                     total: disk.total,
-                    listed: StorageScanner.shared.spots.compactMap { StorageScanner.shared.sizes[$0.id]?.bytes }.reduce(
-                        0,
-                        +
-                    )
+                    listed: StorageScanner.shared.listedTotal
                 )
                 Rectangle().fill(Theme.border).frame(height: 1)
             }
