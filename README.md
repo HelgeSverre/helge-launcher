@@ -6,6 +6,16 @@
 
 A keyboard launcher for macOS, written in Swift. It opens apps, runs CleanShot X captures, keeps clipboard history, pastes snippets and emoji, copies 1Password secrets and answers questions through [opencode](https://opencode.ai). It is configured in one TOML file and extended with plugins in any language.
 
+[![The launcher listing the most used apps, commands and snippets](docs/screenshots/launcher.png)](docs/screenshots/launcher.png)
+
+| Calculator | Clipboard history | AI chat |
+| :---: | :---: | :---: |
+| [![A daily amount priced over a year and converted to dollars, with each step](docs/screenshots/calculator.png)](docs/screenshots/calculator.png) | [![Clipboard history with a pinned command, links, colours and a preview](docs/screenshots/clipboard.png)](docs/screenshots/clipboard.png) | [![An AI answer with a table, Swift code and a warning](docs/screenshots/ai.png)](docs/screenshots/ai.png) |
+| **Processes** | **Storage** | **Usage statistics** |
+| [![Processes sorted by CPU, with memory, disk and battery above](docs/screenshots/processes.png)](docs/screenshots/processes.png) | [![Free disk space and the caches worth clearing](docs/screenshots/storage.png)](docs/screenshots/storage.png) | [![Launch counts, a 30-day chart and the most used items](docs/screenshots/stats.png)](docs/screenshots/stats.png) |
+| **Snippets** | **Emoji** | **CleanShot X** |
+| [![Saved snippets with a preview](docs/screenshots/snippets.png)](docs/screenshots/snippets.png) | [![Emoji search for heart](docs/screenshots/emoji.png)](docs/screenshots/emoji.png) | [![CleanShot X capture commands](docs/screenshots/cleanshot.png)](docs/screenshots/cleanshot.png) |
+
 ## Install
 
 ```sh
@@ -129,10 +139,11 @@ HL=/Applications/Helge\ Launcher.app/Contents/MacOS/HelgeLauncher
 ## Development
 
 ```sh
-just            # list recipes
-just test       # test suite
-just install    # build and install a development copy in /Applications
-just release    # universal, signed, notarized ZIP in dist/
+just              # list recipes
+just test         # test suite
+just install      # build and install a development copy in /Applications
+just screenshots  # redraw docs/screenshots with demo data (needs ImageMagick)
+just release      # universal, signed, notarized ZIP in dist/
 ```
 
 Swift 6 toolchain (Xcode 16 or later). Development builds are signed with the Developer ID when one is in the Keychain, so the Accessibility grant survives rebuilds.

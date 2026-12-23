@@ -43,6 +43,11 @@ icons:
     swift tools/icon.swift template Resources/MenuBarIcon@2x.png 44
     swift tools/icon.swift template Resources/MenuBarIcon.png 22
 
+# Redraw the README screenshots with demo data (see tools/capture.sh); check processes.png before committing.
+[group('build')]
+screenshots dest="docs/screenshots":
+    tools/capture.sh "$1"
+
 # ── test ──────────────────────────────────────────────────────────────
 
 # Run the test suite.
